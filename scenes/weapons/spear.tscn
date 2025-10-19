@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://spear_123"]
+
+[ext_resource type="Script" path="res://scripts/weapons/spear.gd" id="1_spear"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 2.0
+top_radius = 0.02
+bottom_radius = 0.02
+
+[node name="Spear" type="RigidBody3D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_spear")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="ThrustAnimation" type="AnimationPlayer" parent="."]
+

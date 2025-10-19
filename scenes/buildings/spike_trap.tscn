@@ -1,0 +1,20 @@
+[gd_scene load_steps=2 format=3 uid="uid://spike_trap_simple_123"]
+
+[ext_resource type="Script" path="res://scripts/buildings/spike_trap.gd" id="1_trap"]
+
+[node name="SpikeTrap" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("1_trap")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+
+[node name="Spikes" type="MeshInstance3D" parent="."]
+
+[node name="TriggerArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerArea"]
+

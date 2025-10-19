@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid="uid://fenrir_123"]
+
+[ext_resource type="Script" path="res://scripts/fenrir/fenrir_boss.gd" id="1_fenrir"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 2.0
+height = 6.0
+
+[node name="Fenrir" type="CharacterBody3D"]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1_fenrir")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="DetectionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="FearZone" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FearZone"]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="PhaseTimer" type="Timer" parent="."]
+wait_time = 10.0
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+amount = 100
+lifetime = 3.0
+emitting = true
+
+[node name="RoarSound" type="AudioStreamPlayer3D" parent="."]
+max_distance = 50.0
+

@@ -1,0 +1,127 @@
+[gd_scene load_steps=2 format=3 uid="uid://crafting_ui_123"]
+
+[ext_resource type="Script" path="res://scripts/ui/crafting_ui.gd" id="1_crafting"]
+
+[node name="CraftingUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_crafting")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="CraftingPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -300.0
+offset_right = 400.0
+offset_bottom = 300.0
+
+[node name="Title" type="Label" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -50.0
+offset_right = 380.0
+offset_bottom = -20.0
+text = "Верстак - Крафт предметов"
+horizontal_alignment = 1
+
+[node name="CategoryTabs" type="HBoxContainer" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 60.0
+
+[node name="WeaponTab" type="Button" parent="CraftingPanel/CategoryTabs"]
+layout_mode = 2
+text = "Оружие"
+
+[node name="BuildingTab" type="Button" parent="CraftingPanel/CategoryTabs"]
+layout_mode = 2
+text = "Строительство"
+
+[node name="ToolTab" type="Button" parent="CraftingPanel/CategoryTabs"]
+layout_mode = 2
+text = "Инструменты"
+
+[node name="TrapTab" type="Button" parent="CraftingPanel/CategoryTabs"]
+layout_mode = 2
+text = "Ловушки"
+
+[node name="RecipeList" type="ItemList" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 80.0
+offset_right = -220.0
+offset_bottom = -80.0
+
+[node name="RecipeInfo" type="VBoxContainer" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 580.0
+offset_top = -220.0
+offset_right = 780.0
+offset_bottom = -20.0
+
+[node name="RecipeName" type="Label" parent="CraftingPanel/RecipeInfo"]
+layout_mode = 2
+text = "Выберите рецепт"
+horizontal_alignment = 1
+
+[node name="RecipeDescription" type="Label" parent="CraftingPanel/RecipeInfo"]
+layout_mode = 2
+text = ""
+autowrap_mode = 2
+
+[node name="MaterialsList" type="VBoxContainer" parent="CraftingPanel/RecipeInfo"]
+layout_mode = 2
+
+[node name="CraftButton" type="Button" parent="CraftingPanel/RecipeInfo"]
+layout_mode = 2
+text = "Создать"
+disabled = true
+
+[node name="BuildingButton" type="Button" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 20.0
+offset_right = -120.0
+offset_bottom = 50.0
+text = "Строительство"
+
+[node name="CloseButton" type="Button" parent="CraftingPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+text = "Закрыть"

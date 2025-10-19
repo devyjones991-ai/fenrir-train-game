@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://f4x5y6z7a8b9c0d1"]
+
+[ext_resource type="Script" path="res://scripts/enemies/wolf_ai.gd" id="1_4x5y6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.3
+height = 1.0
+
+[node name="Wolf" type="CharacterBody3D"]
+script = ExtResource("1_4x5y6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="DetectionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="AttackTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="PatrolTimer" type="Timer" parent="."]
+wait_time = 3.0
+

@@ -1,0 +1,90 @@
+[gd_scene load_steps=2 format=3 uid="uid://building_ui_123"]
+
+[ext_resource type="Script" path="res://scripts/ui/building_ui.gd" id="1_building"]
+
+[node name="BuildingUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_building")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="BuildingPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+
+[node name="Title" type="Label" parent="BuildingPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -50.0
+offset_right = 280.0
+offset_bottom = -20.0
+text = "Строительство"
+horizontal_alignment = 1
+
+[node name="BuildingList" type="ItemList" parent="BuildingPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -80.0
+
+[node name="BuildButton" type="Button" parent="BuildingPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 50.0
+text = "Строить"
+
+[node name="CancelButton" type="Button" parent="BuildingPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 60.0
+offset_right = -20.0
+offset_bottom = 90.0
+text = "Отмена"
+
+[node name="Instructions" type="Label" parent="BuildingPanel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 20.0
+offset_top = 120.0
+offset_right = -20.0
+offset_bottom = 180.0
+text = "Выберите постройку и нажмите 'Строить'
+Затем разместите её в мире и нажмите ЛКМ
+ESC - отмена строительства"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+

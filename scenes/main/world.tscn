@@ -1,0 +1,150 @@
+[gd_scene load_steps=4 format=3 uid="uid://bybml8q8gjo7t"]
+
+[ext_resource type="Script" uid="uid://dfidlpcfltmtu" path="res://scripts/managers/world_manager.gd" id="1_0x8y9"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.2, 0.3, 0.4, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.4, 0.5, 0.6, 1)
+ambient_light_energy = 0.3
+fog_enabled = true
+fog_light_color = Color(0.6, 0.7, 0.8, 1)
+fog_light_energy = 0.2
+fog_sun_scatter = 0.1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(200, 1, 200)
+
+[node name="World" type="Node3D" groups=["world"]]
+script = ExtResource("1_0x8y9")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Ground" type="StaticBody3D" parent="Environment"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Ground"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Ground"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+light_energy = 0.8
+shadow_enabled = true
+
+
+[node name="Railway" type="Node3D" parent="."]
+
+[node name="ForestGenerator" type="Node3D" parent="."]
+
+[node name="BuildingManager" type="Node3D" parent="."]
+
+[node name="BossManager" type="Node3D" parent="."]
+
+[node name="CraftingManager" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="TrainSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, 0)
+
+[node name="Resources" type="Node3D" parent="."]
+
+[node name="Enemies" type="Node3D" parent="."]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ResourceUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = -20.0
+grow_vertical = 0
+
+[node name="ResourcesLabel" type="Label" parent="UI/ResourceUI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -80.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Дерево: 0
+Металл: 0
+Камень: 0
+Электроника: 0
+Кожа волка: 0
+Перья: 0
+Верёвка: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusUI" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -300.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+
+[node name="TrainHealthLabel" type="Label" parent="UI/StatusUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 0.0
+offset_right = 140.0
+offset_bottom = 20.0
+text = "Здоровье поезда: 100%"
+horizontal_alignment = 1
+
+[node name="TrainHealthBar" type="ProgressBar" parent="UI/StatusUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 25.0
+offset_right = 140.0
+offset_bottom = 45.0
+value = 100.0
+
+[node name="StaminaLabel" type="Label" parent="UI/StatusUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 70.0
+text = "Выносливость: 100%"
+horizontal_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="UI/StatusUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 75.0
+offset_right = 140.0
+offset_bottom = 95.0
+value = 100.0

@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://workbench_123"]
+
+[ext_resource type="Script" path="res://scripts/buildings/workbench.gd" id="1_workbench"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(2, 0.8, 1)
+
+[node name="Workbench" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("1_workbench")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+
+[node name="InteractionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+shape = SubResource("BoxShape3D_1")
+
+[node name="Highlight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, 0.4, 0)
+visible = false
+

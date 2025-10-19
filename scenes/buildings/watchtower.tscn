@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://watchtower_123"]
+
+[ext_resource type="Script" path="res://scripts/buildings/watchtower.gd" id="1_tower"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+height = 6.0
+top_radius = 1.5
+bottom_radius = 2.0
+
+[node name="Watchtower" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("1_tower")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -10.0
+offset_right = 50.0
+offset_bottom = 10.0
+visible = false
+
+[node name="DetectionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea"]
+shape = SubResource("CylinderShape3D_1")
+

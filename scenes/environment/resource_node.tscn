@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3 uid="uid://e3x4y5z6a7b8c9d0"]
+
+[ext_resource type="Script" path="res://scripts/environment/resource_node.gd" id="1_3x4y5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1"]
+radius = 0.5
+height = 2.0
+
+[node name="ResourceNode" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource("1_3x4y5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Highlight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1, 0)
+visible = false
+
+[node name="InteractionArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
